@@ -1,0 +1,13 @@
+# Common subdomain prefixes
+www
+mail
+admin
+dev
+test
+api
+blog
+shop
+portal
+vpn
+support
+staging

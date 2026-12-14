@@ -1,0 +1,11 @@
+# Common paths for basic endpoint discovery
+login
+admin
+dashboard
+robots.txt
+sitemap.xml
+api
+contact
+about
+register
+uploads
