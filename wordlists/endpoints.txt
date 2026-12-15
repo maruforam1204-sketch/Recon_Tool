@@ -1,11 +1,100 @@
-# Common paths for basic endpoint discovery
-login
-admin
-dashboard
+# ReconTool v1.1 - common endpoint wordlist
+# One relative path per line. Use only on systems you own or are authorized to assess.
+
+# Site information
 robots.txt
 sitemap.xml
-api
-contact
+sitemap_index.xml
+humans.txt
+security.txt
+favicon.ico
+manifest.json
+
+# Common application pages
+home
+index.html
 about
+contact
+contact-us
+help
+support
+faq
+terms
+privacy
+privacy-policy
+terms-and-conditions
+
+# Authentication and user areas
+login
+logout
+signin
+signup
 register
-uploads
+forgot-password
+reset-password
+change-password
+profile
+account
+user
+users
+dashboard
+my-account
+settings
+
+# Administrative areas
+admin
+admin/login
+administrator
+manage
+management
+control-panel
+cpanel
+
+# API and documentation
+api
+api/
+api/v1
+api/v1/
+api/v2
+api/v2/
+api/docs
+api/documentation
+docs
+documentation
+swagger
+swagger-ui
+openapi.json
+graphql
+
+# Operational and status pages
+health
+health/
+healthcheck
+status
+server-status
+metrics
+version
+ping
+
+# Common application directories
+assets/
+static/
+public/
+images/
+img/
+css/
+js/
+fonts/
+uploads/
+media/
+download/
+downloads/
+
+# Common utility routes
+search
+search/
+callback
+webhook
+oauth
+oauth/callback
+
