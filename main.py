@@ -4,6 +4,7 @@ import csv
 import time
 import dns.resolver
 import requests
+from urllib.parse import urlsplit
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WORDLIST_DIR = os.path.join(BASE_DIR, "wordlists")
@@ -74,7 +75,7 @@ def discover_subdomains(target):
     return results
 
 
-def discover_endpoints(target):
+def discover_endpoints(base_url):
     print("\n========== ENDPOINT DISCOVERY ==========")
     results = []
 
@@ -83,10 +84,6 @@ def discover_endpoints(target):
     except FileNotFoundError:
         print("[!] Missing wordlist:", ENDPOINT_FILE)
         return results
-
-    # Try HTTPS first. This beginner version does not automatically
-    # downgrade to HTTP if HTTPS is unavailable.
-    base_url = f"https://{target}"
 
     session = requests.Session()
     session.headers.update({"User-Agent": "ReconTool/1.0 (authorized testing)"})
@@ -126,34 +123,71 @@ def discover_endpoints(target):
 
 def main():
     print("=" * 50)
-    print("              RECONTOOL v1.0")
+    print("              RECONTOOL v1.1")
     print("  Subdomain & Endpoint Discovery Tool")
     print("=" * 50)
     print("Use only domains you own or are explicitly authorized to test.")
 
-    target = input("\nEnter target domain (example: example.com): ").strip().lower()
-    target = target.removeprefix("https://").removeprefix("http://").rstrip("/")
+    target_input = input(
+        "\nEnter target domain or URL (example: https://example.com): "
+    ).strip()
 
-    if not re.fullmatch(DOMAIN_PATTERN, target):
-        print("[!] Invalid domain. Enter a hostname only, without a URL or path.")
+    if not target_input:
+        print("[!] No target entered. Exiting.")
         return
 
+    # If the user enters only a hostname, use HTTPS by default.
+    if "://" not in target_input:
+        target_input = "https://" + target_input
+
+    try:
+        parsed = urlsplit(target_input)
+        scheme = parsed.scheme.lower()
+        hostname = (parsed.hostname or "").lower()
+        port = parsed.port  # Also validates that the port is numeric and in range.
+    except ValueError:
+        print("[!] Invalid URL or port.")
+        return
+
+    if scheme not in ("http", "https"):
+        print("[!] Only HTTP and HTTPS URLs are supported.")
+        return
+
+    # Accept a hostname or a base URL only; do not silently ignore paths,
+    # query strings, fragments, or embedded credentials.
+    if (
+        not hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in ("", "/")
+        or parsed.query
+        or parsed.fragment
+        or not re.fullmatch(DOMAIN_PATTERN, hostname)
+    ):
+        print("[!] Invalid target. Enter a valid domain or base URL only.")
+        print("    Examples: example.in, https://example.com, http://example.org")
+        return
+
+    target = hostname
+    netloc = hostname if port is None else f"{hostname}:{port}"
+    base_url = f"{scheme}://{netloc}"
+
     confirmation = input(
-        f"\nConfirm you have permission to test {target} (yes/no): "
+        f"\nConfirm you have permission to test {base_url} (yes/no): "
     ).strip().lower()
 
     if confirmation != "yes":
         print("[!] Permission not confirmed. Exiting.")
         return
 
-    print(f"\n[+] Target: {target}")
+    print(f"\n[+] Target: {base_url}")
     subdomain_results = discover_subdomains(target)
-    endpoint_results = discover_endpoints(target)
+    endpoint_results = discover_endpoints(base_url)
 
     print("\n" + "=" * 50)
     print("                  SCAN SUMMARY")
     print("=" * 50)
-    print(f"Target: {target}")
+    print(f"Target: {base_url}")
     print(f"Resolved subdomain records: {len(subdomain_results)}")
     print(f"Endpoints checked: {len(endpoint_results)}")
     print(f"Reports folder: {RESULTS_DIR}")
@@ -162,3 +196,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
