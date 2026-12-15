@@ -60,3 +60,7 @@ The `results/` directory is included in the project; CSV files are generated aft
 - HTTP status codes do not establish that a resource is vulnerable.
 - A 401 or 403 may indicate a restricted resource, not a security weakness.
 - Requests are deliberately paced. Do not increase scan speed or use against systems without permission.
+
+  Run Tool :
+  <img width="1919" height="476" alt="image" src="https://github.com/user-attachments/assets/9125d05a-d858-4c45-bcd1-adeee57a5e34" />
+
