@@ -66,4 +66,7 @@ The `results/` directory is included in the project; CSV files are generated aft
 
   <img width="1291" height="653" alt="image" src="https://github.com/user-attachments/assets/b9d915d0-ed5d-4952-bd7c-82a1707ff795" />
 
+  <img width="1027" height="671" alt="image" src="https://github.com/user-attachments/assets/b47b7418-f6a5-4242-a8fa-1646c497fbb3" />
+
+
 
